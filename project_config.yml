@@ -1,0 +1,27 @@
+# Project configuration for Funding Scout v2
+
+dev:
+  catalog: workspace
+  schema: funding_scout_v2
+  volume: funding_files
+  llm_endpoint: databricks-gpt-oss-120b
+  embedding_endpoint: databricks-gte-large-en
+  warehouse_id: 503cdce49cee7634
+  experiment_path: /Shared/funding-scout-v2-dev
+  lakebase_project_id: funding-scout-v2
+  agent_app_name: funding-scout-v2-dev
+
+model_config:
+  temperature: 0.7
+  max_tokens: 2000
+  top_p: 0.95
+
+vector_search:
+  embedding_dimension: 1024
+  similarity_metric: cosine
+  num_results: 5
+
+chunking:
+  chunk_size: 512
+  chunk_overlap: 50
+  separator: "\n\n"
