@@ -14,6 +14,7 @@ from pyspark.sql import functions as F
 from pyspark.sql.types import StringType, StructField, StructType
 
 from funding_scout.config import load_config
+from funding_scout.sources.bmftr import BMFTRSource
 from funding_scout.sources.dfg import DFGSource
 from funding_scout.sources.eu import EUSource
 
@@ -38,7 +39,7 @@ logger.info(f"Target table: {TABLE}")
 # COMMAND ----------
 # Fetch from every source (add DFG and BMFTR here later)
 
-SOURCES = [EUSource(), DFGSource()]
+SOURCES = [EUSource(), DFGSource(), BMFTRSource()]
 
 all_calls = []
 for source in SOURCES:
